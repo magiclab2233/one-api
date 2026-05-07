@@ -19,6 +19,9 @@ var ModelsSupportSystemInstruction = []string{
 	// "gemini-1.5-pro-experimental",
 	"gemini-2.0-flash", "gemini-2.0-flash-exp",
 	"gemini-2.0-flash-thinking-exp-01-21",
+	"gemini-2.5-flash", "gemini-2.5-flash-preview",
+	"gemini-2.5-flash-image-preview",
+	"gemini-2.5-pro", "gemini-2.5-pro-preview",
 }
 
 // IsModelSupportSystemInstruction check if the model support system instruction.

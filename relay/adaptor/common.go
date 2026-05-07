@@ -8,6 +8,7 @@ import (
 	"github.com/songquanpeng/one-api/relay/meta"
 	"io"
 	"net/http"
+	"strings"
 )
 
 func SetupCommonRequestHeader(c *gin.Context, req *http.Request, meta *meta.Meta) {
@@ -15,6 +16,10 @@ func SetupCommonRequestHeader(c *gin.Context, req *http.Request, meta *meta.Meta
 	req.Header.Set("Accept", c.Request.Header.Get("Accept"))
 	if meta.IsStream && c.Request.Header.Get("Accept") == "" {
 		req.Header.Set("Accept", "text/event-stream")
+	}
+	// Kimi Code requires specific User-Agent whitelist
+	if strings.Contains(meta.BaseURL, "api.kimi.com") {
+		req.Header.Set("User-Agent", "Claude Code/0.1.0")
 	}
 }
 
